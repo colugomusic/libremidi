@@ -72,19 +72,17 @@ target_include_directories(libremidi SYSTEM ${_public}
 	$<BUILD_INTERFACE:${CMAKE_BINARY_DIR}/cppwinrt>
 	$<BUILD_INTERFACE:${CMAKE_BINARY_DIR}/cppwinrt-winmidi>
 	$<BUILD_INTERFACE:${CMAKE_BINARY_DIR}/cppwinrt-winmidi/winmidi>
-	$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/libremidi/cppwinrt>
-	$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/libremidi/cppwinrt-winmidi>
-	$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/libremidi/cppwinrt-winmidi/winmidi>
+	$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/libremidi>
 )
 
 install(
 	DIRECTORY "${CMAKE_BINARY_DIR}/cppwinrt/"
-	DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/libremidi/cppwinrt"
+	DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/libremidi"
 )
 
 install(
 	DIRECTORY "${CMAKE_BINARY_DIR}/cppwinrt-winmidi/"
-	DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/libremidi/cppwinrt-winmidi"
+	DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/libremidi"
 )
 target_compile_definitions(libremidi ${_public} LIBREMIDI_WINMIDI)
 target_link_libraries(libremidi ${_public} RuntimeObject windowsapp)
